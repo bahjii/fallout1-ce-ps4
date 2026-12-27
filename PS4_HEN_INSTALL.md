@@ -1,6 +1,6 @@
 # Fallout 1 CE on PS4 HEN
 
-This community build runs Fallout 1 Community Edition on a PS4 with HEN. The package contains the executable and PS4 support files. It does not contain Fallout game data.
+This community build runs Fallout 1 Community Edition on a PS4 with HEN. The package contains the executable and PS4 support files, including native on-screen text entry for the PS4 controller. It does not contain Fallout game data.
 
 ## What you need
 
@@ -12,7 +12,7 @@ This community build runs Fallout 1 Community Edition on a PS4 with HEN. The pac
 
 1. Copy the PKG to a USB drive formatted as exFAT or FAT32, or transfer it to the PS4 using your usual HEN workflow.
 2. On the PS4, open **Settings → Debug Settings → Game → Package Installer** and install the Fallout Community Edition package.
-3. Leave the game closed while copying its data files.
+3. Installing the updated PKG replaces the app build. Keep your existing `/data/fallout1/` folder; the PKG does not replace or copy game data.
 
 ## Copy your Fallout 1 data
 
@@ -36,6 +36,7 @@ This community build runs Fallout 1 Community Edition on a PS4 with HEN. The pac
 1. Launch Fallout Community Edition from the PS4 home screen.
 2. If the boot selector appears, choose the Fallout 1 installation and press **Cross (X)**. If it starts automatically, the port found one game-data folder.
 3. Continue past the intro and verify that both gameplay and cutscenes display. Saves are written under the selected game-data folder.
+4. When a text field opens, such as a save description or the dialogue **Talk** option, use the PS4 on-screen keyboard. The touchpad can navigate and enter text; confirm or cancel from the keyboard panel.
 
 If the port reports that it cannot find `master.dat`, recheck the path and make sure the transfer completed. The PKG and game data are separate: installing the PKG does not copy the data folder.
 
@@ -44,6 +45,10 @@ If the port reports that it cannot find `master.dat`, recheck the path and make 
 Fallout's MVE decoder uses tightly packed frame rows and signed motion-compensation offsets. The PS4 build allocates decoder surfaces with the row pitch expected by that code and keeps the complete signed offset when copying blocks. It then scales the indexed movie frame into the software framebuffer using each surface's actual pitch; the PS4 video output applies its movie scaling when presenting the frame. This avoids the truncated row offsets and indexed-surface scaling path that caused corrupted or black video while audio continued.
 
 The game data is copyrighted and is not included in this repository or PKG. Use files from your own installation; do not upload `master.dat`, `critter.dat`, the `data/` folder, or sound assets to GitHub.
+
+## Text-entry keyboard
+
+The PS4 build opens the system on-screen keyboard for save descriptions, dialogue text, file names, and other text prompts. Accepted text is passed through the game's existing input field, so its normal length limits, editing, and confirmation behavior still apply. The gamepad controls are suppressed while the system keyboard is open.
 
 ## Build
 
