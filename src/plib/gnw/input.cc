@@ -1,4 +1,7 @@
 #include "plib/gnw/input.h"
+#ifdef __PS4__
+#include "platform/ps4/ps4_ime.h"
+#endif
 
 #include <limits.h>
 #include <stdio.h>
@@ -191,6 +194,13 @@ int get_input()
     }
 
     process_bk();
+
+#ifdef __PS4__
+    int textInput = ps4ImeGetInput();
+    if (textInput != -1) {
+        GNW_add_input_buffer(textInput);
+    }
+#endif
 
     v3 = get_input_buffer();
     if (v3 == -1 && mouse_get_buttons() & 0x33) {
@@ -1227,13 +1237,21 @@ static void idleImpl()
     SDL_Delay(125);
 }
 
-void beginTextInput()
+void beginTextInput(const char* initialText, const char* title, int maxLength)
 {
+#ifdef __PS4__
+    if (ps4ImeBegin(initialText, title, maxLength)) {
+        return;
+    }
+#endif
     SDL_StartTextInput();
 }
 
 void endTextInput()
 {
+#ifdef __PS4__
+    ps4ImeEnd();
+#endif
     SDL_StopTextInput();
 }
 

@@ -1055,6 +1055,7 @@ int win_width_needed(char** fileNameList, int fileNameListLength)
 // 0x4C8E3C
 int win_input_str(int win, char* dest, int maxLength, int x, int y, int textColor, int backgroundColor)
 {
+    beginTextInput(dest, "Enter text", maxLength);
     Window* window = GNW_find(win);
     unsigned char* buffer = window->buffer + window->width * y + x;
 
@@ -1085,6 +1086,7 @@ int win_input_str(int win, char* dest, int maxLength, int x, int y, int textColo
         if (keyCode != -1) {
             if (keyCode == KEY_ESCAPE) {
                 dest[cursorPos] = '\0';
+                endTextInput();
                 return -1;
             }
 
@@ -1161,6 +1163,7 @@ int win_input_str(int win, char* dest, int maxLength, int x, int y, int textColo
     }
 
     dest[cursorPos] = '\0';
+    endTextInput();
 
     return 0;
 }

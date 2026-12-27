@@ -50,7 +50,7 @@ void GNW95_process_message();
 void GNW95_clear_time_stamps();
 void GNW95_lost_focus();
 
-void beginTextInput();
+void beginTextInput(const char* initialText = nullptr, const char* title = nullptr, int maxLength = 255);
 void endTextInput();
 
 } // namespace fallout

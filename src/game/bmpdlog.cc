@@ -1096,7 +1096,7 @@ int save_file_dialog(char* title, char** fileList, char* dest, int fileListLengt
 
     win_draw(win);
 
-    beginTextInput();
+    beginTextInput(dest, "File name", 8);
 
     int blinkingCounter = 3;
     bool blink = false;

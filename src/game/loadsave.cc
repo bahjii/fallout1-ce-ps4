@@ -2202,7 +2202,7 @@ static int get_input_str2(int win, int doneKeyCode, int cancelKeyCode, char* des
     win_draw(win);
     renderPresent();
 
-    beginTextInput();
+    beginTextInput(description, "Save game", maxLength);
 
     int blinkCounter = 3;
     bool blink = false;

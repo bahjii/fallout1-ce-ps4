@@ -58,6 +58,9 @@ set(PS4_SYSTEM_LIBRARIES
     -lSceAudioOut
     -lSceVideoOut
     -lSceSysmodule
+    -lSceIme
+    -lSceImeDialog
+    -lSceCommonDialog
 )
 
 # NOTE: this file is pulled in with include(), which shares the caller's
@@ -75,6 +78,8 @@ target_sources(${EXECUTABLE_NAME} PUBLIC
     "src/platform/ps4/ps4_boot_menu.cc"
     "src/platform/ps4/ps4_gamepad.h"
     "src/platform/ps4/ps4_gamepad.cc"
+    "src/platform/ps4/ps4_ime.h"
+    "src/platform/ps4/ps4_ime.cc"
     "src/platform/ps4/ps4_video.h"
     "src/platform/ps4/ps4_video.cc"
     "src/platform/ps4/ps4_gl_stubs.c"

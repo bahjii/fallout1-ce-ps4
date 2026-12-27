@@ -3816,7 +3816,7 @@ static void about_loop()
         return;
     }
 
-    beginTextInput();
+    beginTextInput("", "Talk", 127);
 
     while (1) {
         sharedFpsLimiter.mark();

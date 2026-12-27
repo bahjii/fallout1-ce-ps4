@@ -8,6 +8,7 @@
 #include "plib/gnw/kb.h"
 #include "platform/ps4/ps4_boot_menu.h"
 #include "platform/ps4/ps4.h"
+#include "platform/ps4/ps4_ime.h"
 
 #include <orbis/Pad.h>
 
@@ -123,6 +124,7 @@ void ps4GamepadPoll(int* wheelX, int* wheelY)
 {
     if (wheelX != nullptr) *wheelX = 0;
     if (wheelY != nullptr) *wheelY = 0;
+    if (ps4ImeIsActive()) return;
     if (!ps4GamepadIsOpen()) return;
 
     if (g_gamepad != nullptr) SDL_GameControllerUpdate();
@@ -155,7 +157,7 @@ void ps4GamepadPoll(int* wheelX, int* wheelY)
 
 void ps4GamepadFillMouse(MouseData* mouseState)
 {
-    if (mouseState == nullptr || !ps4GamepadIsOpen()) return;
+    if (mouseState == nullptr || ps4ImeIsActive() || !ps4GamepadIsOpen()) return;
     mouseState->x += (int)g_fractionalX;
     mouseState->y += (int)g_fractionalY;
     g_fractionalX -= (int)g_fractionalX;
